@@ -14,7 +14,7 @@ test('serves /index.html directly with 200 OK and preserves query string', async
     ASSETS: {
       async fetch(req) {
         seenUrl = req.url;
-        return new Response('<!doctype html><title>An Tin Pharma</title>', {
+        return new Response('<!doctype html><title>Thuốc Rẻ (thuocre.vn)</title>', {
           status: 200,
           headers: {'Content-Type': 'text/html; charset=utf-8'},
         });
@@ -22,9 +22,9 @@ test('serves /index.html directly with 200 OK and preserves query string', async
     },
   };
 
-  const res = await worker.fetch(new Request('https://antinpharma.vn/index.html?watchdog=12345'), env);
+  const res = await worker.fetch(new Request('https://thuocre.vn/index.html?watchdog=12345'), env);
   assert.equal(res.status, 200);
-  assert.equal(seenUrl, 'https://antinpharma.vn/?watchdog=12345');
+  assert.equal(seenUrl, 'https://thuocre.vn/?watchdog=12345');
   assert.equal(res.headers.get('Cache-Control'), 'public, max-age=0, must-revalidate');
   assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(res.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
@@ -32,10 +32,10 @@ test('serves /index.html directly with 200 OK and preserves query string', async
   assert.match(res.headers.get('Strict-Transport-Security') || '', /max-age=31536000/);
   assert.match(res.headers.get('Content-Security-Policy') || '', /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
   assert.equal(res.headers.get('X-Robots-Tag'), null);
-  assert.match(await res.text(), /An Tin Pharma/);
+  assert.match(await res.text(), /Thuốc Rẻ/);
 });
 
-test('adds X-Robots-Tag noindex for workers.dev hostnames on /index.html', async () => {
+test('adds X-Robots-Tag noindex for workers.dev and staging thuocre.antinpharma.vn hostnames', async () => {
   const env = {
     ASSETS: {
       async fetch() {
@@ -44,12 +44,11 @@ test('adds X-Robots-Tag noindex for workers.dev hostnames on /index.html', async
     },
   };
 
-  const res = await worker.fetch(
-    new Request('https://antin-website.minhtran123hehe.workers.dev/index.html'),
-    env
-  );
-  assert.equal(res.status, 200);
-  assert.equal(res.headers.get('X-Robots-Tag'), 'noindex');
+  for (const host of ['thuocre-website.minhtran123hehe.workers.dev', 'thuocre.antinpharma.vn']) {
+    const res = await worker.fetch(new Request(`https://${host}/index.html`), env);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('X-Robots-Tag'), 'noindex');
+  }
 });
 
 test('rejects POST /index.html with 405 and returns 404 for unknown paths', async () => {
@@ -61,11 +60,11 @@ test('rejects POST /index.html with 405 and returns 404 for unknown paths', asyn
     },
   };
 
-  const postRes = await worker.fetch(new Request('https://antinpharma.vn/index.html', {method: 'POST'}), env);
+  const postRes = await worker.fetch(new Request('https://thuocre.vn/index.html', {method: 'POST'}), env);
   assert.equal(postRes.status, 405);
   assert.equal(postRes.headers.get('Allow'), 'GET, HEAD');
 
-  const notFoundRes = await worker.fetch(new Request('https://antinpharma.vn/does-not-exist'), env);
+  const notFoundRes = await worker.fetch(new Request('https://thuocre.vn/does-not-exist'), env);
   assert.equal(notFoundRes.status, 404);
 });
 
@@ -126,7 +125,7 @@ test('handles HEAD /index.html and returns clean 503 when ASSETS binding throws'
       },
     },
   };
-  const headRes = await worker.fetch(new Request('https://antinpharma.vn/index.html', {method: 'HEAD'}), okEnv);
+  const headRes = await worker.fetch(new Request('https://thuocre.vn/index.html', {method: 'HEAD'}), okEnv);
   assert.equal(headRes.status, 200);
   assert.equal(await headRes.text(), '');
   assert.equal(headRes.headers.get('Cache-Control'), 'public, max-age=0, must-revalidate');
@@ -138,7 +137,7 @@ test('handles HEAD /index.html and returns clean 503 when ASSETS binding throws'
       },
     },
   };
-  const errRes = await worker.fetch(new Request('https://antinpharma.vn/index.html'), failingEnv);
+  const errRes = await worker.fetch(new Request('https://thuocre.vn/index.html'), failingEnv);
   assert.equal(errRes.status, 503);
   assert.equal(errRes.headers.get('Cache-Control'), 'no-store');
 });

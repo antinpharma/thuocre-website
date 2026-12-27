@@ -8,7 +8,7 @@ const vietnamDay = value => Number.isFinite(Date.parse(value))
   ? new Date(Date.parse(value) + 7 * 3600000).toISOString().slice(0, 10) : null;
 
 export function syncDue(status, {event, schedule, now = new Date()}) {
-  if (event !== 'schedule' || !['47 4 * * *','17 5 * * *','47 8 * * *'].includes(schedule)) return true;
+  if (event !== 'schedule' || !['52 4 * * *','22 5 * * *','52 8 * * *'].includes(schedule)) return true;
   if (!hasDailySync(status, now)) return true;
   const today = vietnamDay(now.toISOString());
   const sourceCurrent = status?.freshness === 'fresh' && vietnamDay(status?.sourceUpdatedAt) === today;
@@ -16,9 +16,10 @@ export function syncDue(status, {event, schedule, now = new Date()}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const baseUrl = (process.env.SITE_BASE_URL || 'https://thuocre.vn/').replace(/\/?$/, '/');
   let status;
   try {
-    const response = await fetch(`https://antinpharma.vn/data/catalogue-status.json?t=${Date.now()}`,
+    const response = await fetch(`${baseUrl}data/catalogue-status.json?t=${Date.now()}`,
       {cache: 'no-store', signal: AbortSignal.timeout(15000)});
     if (response.ok) status = await response.json();
     // Only trust the deployed status if its catalogue identity also matches the repo.
@@ -28,7 +29,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   let due = syncDue(status, {event: process.env.GITHUB_EVENT_NAME, schedule: process.env.SYNC_SCHEDULE});
   if (!due) {
     // A successful read alone cannot prove the catalogue and HTML were deployed.
-    try { await verifyPublished({hash: status.catalogueSha256, checkedAt: status.checkedAt, attempts: 1}); }
+    try { await verifyPublished({hash: status.catalogueSha256, checkedAt: status.checkedAt, baseUrl, attempts: 1}); }
     catch { due = true; }
   }
   await appendFile(process.env.GITHUB_OUTPUT, `due=${due}\n`);

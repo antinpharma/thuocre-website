@@ -145,6 +145,17 @@ test('applyDaNangStockAndLots enforces Kho Đà Nẵng >= 10 ONLY (ignores BD st
   // BD = 80 deducted FEFO: 50 from 01/03/2028 (gone), 30 from 01/09/2028 -> 120 left! (Hàng Khuyến mãi excluded!)
   assert.deepEqual(out.lots['300'], [{ exp: '01/09/2028', qty: 120, lots: ['LB'] }]);
   assert.equal(out.lotsUpdatedAt, '27/12/2026 07:23');
+
+  // Missing or renamed Tồn khả dụng header MUST fail closed instead of silently treating BD stock as 0
+  const missingStockHeader = [
+    ['Update: 11h 24/12'],
+    ['product_id', 'sales_region_code', 'product_name', 'brand', 'product_category', 'retail_price_value', 'Ton_sai_ten'],
+    ['300', 'MIENNAM', 'DN 120 OK', 'B', 'Cat', 50, 80],
+  ];
+  assert.throws(
+    () => applyDaNangStockAndLots(products, missingStockHeader, checkValues, misaSum, misaDet, 10),
+    /Tồn khả dụng/
+  );
 });
 
 test('syncPrices pushes thuocre CopyofLan prices + Da Nang FEFO lots privately and strips public catalogue', async () => {

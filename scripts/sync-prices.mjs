@@ -225,19 +225,25 @@ export function mergeManualProductRows(products, manualValues) {
 }
 
 export function readBdStocks(values, checkValues = null) {
-  const headers = values?.[1] || [];
+  const headers = Array.isArray(values?.[1]) ? values[1].map(normHeader) : [];
   const idCol = headers.indexOf('product_id'), regionCol = headers.indexOf('sales_region_code');
   if (idCol < 0 || regionCol < 0) throw new Error('Missing stock matching headers in Data san.');
-  const rawById = new Map();
-  if (headers[6] === 'Tồn khả dụng') {
-    for (const row of values.slice(2)) {
-      if (row[regionCol] !== 'MIENNAM') continue;
-      const id = String(row[idCol] ?? '').trim(), raw = row[6];
-      const valid = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
-      if (!rawById.has(id)) rawById.set(id, new Set());
-      rawById.get(id).add(valid ? Math.round(raw) : null);
-    }
+  const targetStockHeader = normHeader('Tồn khả dụng');
+  const stockCols = headers.map((h, idx) => h === targetStockHeader ? idx : -1).filter(idx => idx >= 0);
+  if (stockCols.length !== 1) {
+    throw new Error('Expected unique Tồn khả dụng header in Data san row 2. Catalogue was not changed.');
   }
+  const stockCol = stockCols[0];
+  const rawById = new Map();
+  for (const row of values.slice(2)) {
+    if (row[regionCol] !== 'MIENNAM') continue;
+    const id = String(row[idCol] ?? '').trim(), raw = row[stockCol];
+    if (!id) continue;
+    const valid = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
+    if (!rawById.has(id)) rawById.set(id, new Set());
+    rawById.get(id).add(valid ? Math.round(raw) : null);
+  }
+  if (!rawById.size) throw new Error('No MIENNAM stock rows found in Data san. Catalogue was not changed.');
   let presentInCheck = null;
   if (Array.isArray(checkValues)) {
     const chHeaders = checkValues?.[1]?.slice(0, 6) || [];

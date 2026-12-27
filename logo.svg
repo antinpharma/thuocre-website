@@ -1,10 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" role="img" aria-labelledby="t">
-<title id="t">An Tín Pharma</title>
-<rect width="220" height="80" rx="14" fill="#fff"/>
-<path d="M24 61 50 16h22L49 61z" fill="#ea5a2a"/>
-<path d="M61 15h18v25H67z" fill="#ea5a2a"/>
-<rect x="67" y="40" width="31" height="11" rx="2" fill="#ffb636"/>
-<rect x="77" y="30" width="11" height="31" rx="2" fill="#ffb636"/>
-<text x="108" y="36" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#ea5a2a">An Tín Pharma</text>
-<text x="109" y="56" font-family="Arial, sans-serif" font-size="12" fill="#d89520">An Tâm - Uy Tín</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="t">
+  <title id="t">Thuốc Rẻ — thuocre.vn</title>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b4f4a"/>
+      <stop offset="0.58" stop-color="#00776e"/>
+      <stop offset="1" stop-color="#009588"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="22" y1="54" x2="58" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00d3bd"/>
+      <stop offset="1" stop-color="#cbfbf1"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="74" height="74" rx="18" fill="url(#bg)"/>
+  <rect x="6.5" y="6.5" width="67" height="67" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="33" y="16" width="14" height="48" rx="4.5" fill="#ffffff"/>
+  <rect x="16" y="33" width="48" height="14" rx="4.5" fill="#ffffff"/>
+  <g transform="translate(55 55)">
+    <circle r="13.5" fill="#073632"/>
+    <circle r="11.5" fill="url(#pill)"/>
+    <path d="M-5.5 0h11M0-5.5v11" stroke="#073632" stroke-width="3" stroke-linecap="round"/>
+  </g>
 </svg>

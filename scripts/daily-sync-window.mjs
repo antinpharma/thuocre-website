@@ -1,6 +1,6 @@
 export function dailySyncStart(now = new Date()) {
   const localDay = new Date(now.getTime() + 7 * 3600000).toISOString().slice(0,10);
-  return Date.parse(localDay + 'T04:17:00.000Z'); // 11:17 Vietnam.
+  return Date.parse(localDay + 'T04:22:00.000Z'); // 11:22 Vietnam (thuocre.vn primary sync).
 }
 
 export function hasDailySync(status, now = new Date()) {

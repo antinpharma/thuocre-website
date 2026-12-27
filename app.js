@@ -646,7 +646,7 @@ function renderMegaPreview(cat){
     }
     const topGroups=[...groupCountMap.entries()].sort((a,b)=>b[1].count-a[1].count).slice(0,12);
     const topBrands=[...brandCountMap.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10);
-    const title=cat==='Tất cả'?'Khám phá toàn bộ danh mục An Tín Pharma':cat;
+    const title=cat==='Tất cả'?'Khám phá toàn bộ danh mục Thuốc Rẻ (Kho Đà Nẵng)':cat;
     html=`
       <div class="mega-preview-head">
         <div><h3>${esc(title)}</h3><small style="color:var(--ink-500)">${subset.length} sản phẩm đang hiển thị</small></div>

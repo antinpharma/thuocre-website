@@ -7,4 +7,6 @@ gha-creds-*.json
 .dev.vars.*
 .wrangler/
 node_modules/
-tools/
+tools/*
+!tools/handoff/
+!tools/handoff/**

@@ -58,14 +58,21 @@ When finishing a session so another Antigravity instance can continue:
 
 When resuming work from another Antigravity instance:
 
-1. Fetch and switch to `dev`:
+1. Check local working tree, then fetch and switch to `dev` (Antigravity Web VMs
+   clone single-branch `main` by default, so register and fetch `dev` explicitly):
    ```bash
-   git fetch origin
+   git status -s
    ```
-   - Check `git status -s`. If local uncommitted edits exist, pause and ask the
-     user how to handle them before pulling.
-   - Switch to `dev` (`git checkout dev`, or `git checkout -b dev origin/dev` if
-     local `dev` does not exist yet) and run `git pull --ff-only origin dev`.
+   - If local uncommitted edits exist, pause and ask the user how to handle them
+     before switching or pulling.
+   - Register `dev` on `origin`, fetch `origin/dev`, and fast-forward local `dev`:
+     ```bash
+     git remote set-branches --add origin dev
+     git fetch origin +refs/heads/dev:refs/remotes/origin/dev
+     git show-ref --verify --quiet refs/heads/dev \
+       && (git checkout dev && git pull --ff-only origin dev) \
+       || git checkout -b dev --track origin/dev
+     ```
 2. Read project context:
    - Read `AGENTS.md` at the repository root.
    - Inspect recent handoff history: `git log -n 5 --stat` (and full message of
@@ -76,12 +83,14 @@ When resuming work from another Antigravity instance:
 
 ## 3. Promoting `dev` to `main` (`đẩy lên main` / `tạo PR cho sếp`)
 
-Because `main` receives automated daily `thuocre.vn` catalogue updates:
+Because `main` receives automated daily `thuocre.vn` catalogue updates (and new
+Antigravity Web sessions load skills from default branch `main`):
 
-1. Fetch latest `origin/main` and merge it into `dev` first to resolve any
-   catalogue/price updates cleanly:
+1. Fetch latest `origin/main` and `origin/dev` explicitly, then merge `origin/main`
+   into `dev` first to resolve any catalogue/price updates cleanly:
    ```bash
-   git fetch origin
+   git remote set-branches --add origin dev
+   git fetch origin +refs/heads/main:refs/remotes/origin/main +refs/heads/dev:refs/remotes/origin/dev
    git checkout dev
    git pull --ff-only origin dev
    git merge origin/main

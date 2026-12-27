@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261220-sec-1">
+  <link rel="stylesheet" href="style.css?v=20261227-thuocre-3">
 </head>
 <body class="legal-page">
 <header class="header">
@@ -46,11 +46,11 @@
     <div class="legal-card">
       <section class="legal-section">
         <h2>1. Mục đích và phạm vi thu thập thông tin</h2>
-        <p>Khi quý khách tạo tài khoản, gửi yêu cầu đặt hàng hoặc gửi báo lỗi/góp ý trên <strong>antinpharma.vn</strong>, An Tín Pharma chỉ thu thập các thông tin tối thiểu cần thiết để xác thực tài khoản và xử lý đơn hàng, bao gồm:</p>
+        <p>Khi quý khách tạo tài khoản doanh nghiệp, gửi yêu cầu đặt hàng hoặc gửi báo lỗi/góp ý trên <strong>thuocre.vn</strong> (Thuốc Rẻ — vận hành bởi Công ty TNHH Dược phẩm An Tín), hệ thống chỉ thu thập các thông tin cần thiết để xác thực tài khoản mua sỉ dược phẩm và xử lý đơn hàng, bao gồm:</p>
         <ul>
-          <li>Họ và tên khách hàng hoặc đại diện nhà thuốc/quầy thuốc.</li>
+          <li>Họ và tên khách hàng, người đại diện pháp luật và thông tin cơ sở kinh doanh dược (nhà thuốc, quầy thuốc, phòng khám, công ty dược) kèm hồ sơ giấy phép quý khách chủ động cung cấp.</li>
           <li>Số điện thoại di động (bắt buộc để định danh tài khoản và liên hệ xác nhận đơn) và địa chỉ email (không bắt buộc).</li>
-          <li>Địa chỉ nhận hàng (Tỉnh/Thành phố, Xã/Phường và địa chỉ cụ thể).</li>
+          <li>Thông tin xuất hoá đơn VAT (nếu có) và địa chỉ nhận hàng (Tỉnh/Thành phố, Xã/Phường và địa chỉ cụ thể).</li>
           <li>Danh sách sản phẩm, số lượng trong các yêu cầu đặt hàng và nội dung góp ý quý khách chủ động gửi.</li>
         </ul>
         <p>Website không thu thập thông tin thẻ thanh toán ngân hàng trực tuyến và không yêu cầu cung cấp mật khẩu qua tin nhắn hay điện thoại.</p>
@@ -59,9 +59,9 @@
       <section class="legal-section">
         <h2>2. Mục đích sử dụng thông tin</h2>
         <ul>
-          <li>Cấp quyền truy cập bảng giá sản phẩm dành cho tài khoản đã đăng nhập.</li>
-          <li>Tiếp nhận, xác nhận giá bán, tình trạng tồn kho và hỗ trợ giao nhận đối với các yêu cầu đặt hàng.</li>
-          <li>Hiển thị lại lịch sử yêu cầu đặt hàng cho chính chủ tài khoản.</li>
+          <li>Cấp quyền truy cập bảng giá bán hiển thị, số lượng tồn thực tế và chi tiết Lô / Hạn sử dụng (Date) tại Kho Đà Nẵng dành cho tài khoản đã đăng nhập.</li>
+          <li>Tiếp nhận, xác nhận giá bán, lô/date, tình trạng tồn kho và hỗ trợ giao nhận đối với các yêu cầu đặt hàng từ Kho Đà Nẵng.</li>
+          <li>Hiển thị lại lịch sử yêu cầu đặt hàng cho chính chủ tài khoản trên hệ thống dùng chung của An Tín Pharma.</li>
           <li>Hỗ trợ cấp lại mật khẩu qua mã xác nhận 6 chữ số (có hiệu lực 15 phút) khi quý khách liên hệ xác minh với An Tín Pharma qua Zalo OA.</li>
           <li>Ngăn ngừa truy cập tự động (bot), gian lận, gửi đơn ảo hoặc lạm dụng hệ thống thông qua cơ chế giới hạn tần suất và xác minh Cloudflare Turnstile.</li>
         </ul>
@@ -72,8 +72,8 @@
         <ul>
           <li><strong>Mã hóa đường truyền:</strong> Toàn bộ kết nối giữa trình duyệt và máy chủ website/API được bảo vệ bằng HTTPS/TLS và cơ chế bảo vệ trình duyệt (HSTS, CSP).</li>
           <li><strong>Lưu trữ mật khẩu:</strong> Mật khẩu tài khoản không bao giờ được lưu dưới dạng văn bản thuần; hệ thống băm mật khẩu bằng thuật toán <code>scrypt</code> với chuỗi salt ngẫu nhiên riêng cho từng tài khoản.</li>
-          <li><strong>Phiên đăng nhập (Cookie bảo mật):</strong> Trên <code>antinpharma.vn</code>, phiên đăng nhập có thời hạn 8 giờ, lưu bằng cookie bảo mật cờ <code>HttpOnly; Secure; SameSite=Lax</code> trên tên miền API riêng để ngăn JavaScript đọc trộm token; máy chủ chỉ lưu mã băm SHA-256 của phiên. Khi đổi mật khẩu hoặc đặt lại mật khẩu, toàn bộ phiên đăng nhập cũ tự động bị thu hồi.</li>
-          <li><strong>Quyền riêng tư nội bộ:</strong> Giỏ hàng và danh sách sản phẩm đã lưu chỉ lưu cục bộ trên trình duyệt của quý khách; hồ sơ tài khoản được lưu tập trung trên hạ tầng máy chủ Cloudflare.</li>
+          <li><strong>Phiên đăng nhập bảo mật:</strong> Phiên đăng nhập có thời hạn 8 giờ và máy chủ chỉ lưu mã băm SHA-256 của phiên (không lưu token gốc). Khi truy cập qua tên miền cùng hệ thống <code>*.antinpharma.vn</code>, phiên dùng cookie bảo mật cờ <code>HttpOnly; Secure; SameSite=Lax</code>; khi truy cập trên tên miền độc lập <code>thuocre.vn</code>, trình duyệt xác thực tới máy chủ <code>api.antinpharma.vn</code> bằng mã phiên Bearer bảo mật qua HTTPS. Khi đăng xuất, đổi mật khẩu hoặc đặt lại mật khẩu, phiên đăng nhập cũ tự động bị thu hồi.</li>
+          <li><strong>Hồ sơ tài khoản dùng chung:</strong> Giỏ hàng và danh sách sản phẩm đã lưu chỉ lưu cục bộ trên trình duyệt của quý khách; hồ sơ tài khoản khách hàng được lưu tập trung trên hạ tầng Cloudflare và dùng chung giữa <code>thuocre.vn</code> và <code>antinpharma.vn</code> thuộc Công ty TNHH Dược phẩm An Tín.</li>
         </ul>
       </section>
 
@@ -87,9 +87,9 @@
         <h2>5. Quyền của khách hàng đối với dữ liệu cá nhân</h2>
         <p>Theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP), quý khách có quyền:</p>
         <ul>
-          <li>Xem và cập nhật họ tên, email, địa chỉ nhận hàng bất kỳ lúc nào trong mục <strong>Tài khoản</strong>.</li>
+          <li>Xem và cập nhật hồ sơ doanh nghiệp, thông tin hoá đơn, họ tên, email, địa chỉ nhận hàng bất kỳ lúc nào trong mục <strong>Tài khoản</strong>.</li>
           <li>Đổi mật khẩu hoặc đăng xuất để thu hồi phiên truy cập hiện tại và các phiên khác.</li>
-          <li><strong>Xóa vĩnh viễn tài khoản</strong> trực tiếp ngay trong mục <em>Tài khoản → Xóa tài khoản</em> trên website (hệ thống sẽ xóa hồ sơ, chỉ mục SĐT/email và thu hồi mọi phiên đăng nhập).</li>
+          <li><strong>Xóa vĩnh viễn tài khoản</strong> trực tiếp ngay trong mục <em>Tài khoản → Thông tin tài khoản → Xóa tài khoản</em> trên website (hệ thống sẽ xóa hồ sơ, tệp giấy phép, chỉ mục SĐT/email và thu hồi mọi phiên đăng nhập).</li>
           <li>Yêu cầu giải đáp hoặc khiếu nại liên quan đến bảo vệ dữ liệu cá nhân thông qua các kênh liên hệ chính thức bên dưới.</li>
         </ul>
       </section>
@@ -98,7 +98,7 @@
         <h2>6. Thông tin liên hệ đơn vị thu thập &amp; quản lý dữ liệu</h2>
         <p><strong>CÔNG TY TNHH DƯỢC PHẨM AN TÍN</strong></p>
         <ul>
-          <li>Website chính thức: <a href="https://antinpharma.vn/">https://antinpharma.vn/</a></li>
+          <li>Website Thuốc Rẻ (Kho Đà Nẵng): <a href="https://thuocre.vn/">https://thuocre.vn/</a> (thuộc hệ thống <a href="https://antinpharma.vn/" target="_blank" rel="noopener noreferrer">antinpharma.vn</a>)</li>
           <li>Kênh hỗ trợ &amp; xác minh khách hàng chính thức: <a href="https://zalo.me/4421242006656427924" target="_blank" rel="noopener noreferrer">Zalo OA An Tín Pharma</a></li>
           <li>Trang Facebook chính thức: <a href="https://www.facebook.com/profile.php?id=61594629503087" target="_blank" rel="noopener noreferrer">Facebook An Tín Pharma</a></li>
         </ul>
@@ -110,7 +110,7 @@
 <footer class="footer">
   <div class="footer-bottom">
     <div class="wrap footer-bottom-inner">
-      <small>© 2026 CÔNG TY TNHH DƯỢC PHẨM AN TÍN (antinpharma.vn).</small>
+      <small>© 2026 THUỐC RẺ (thuocre.vn) · CÔNG TY TNHH DƯỢC PHẨM AN TÍN.</small>
       <small class="footer-legal-links">
         <a href="/">Danh mục sản phẩm</a>
         <span aria-hidden="true">·</span>

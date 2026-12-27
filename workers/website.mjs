@@ -1,4 +1,4 @@
-// Static website entrypoint for An Tin Pharma on Cloudflare Workers.
+// Static website entrypoint for Thuoc Re (thuocre.vn) on Cloudflare Workers.
 // Only invoked for /index.html (via run_worker_first) or missing asset paths;
 // all other static files are served directly from Cloudflare's Static Assets CDN.
 

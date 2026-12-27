@@ -6,8 +6,6 @@
     "test": "node --test scripts/sync-prices.test.mjs scripts/price-audit.test.mjs scripts/product-groups.test.mjs workers/website.test.mjs"
   },
   "dependencies": {
-    "@noble/hashes": "2.4.0",
-    "nodemailer": "10.0.12",
-    "sharp": "0.35.4"
+    "sharp": "0.35.6"
   }
 }
