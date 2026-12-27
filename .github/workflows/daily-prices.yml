@@ -1,118 +1,46 @@
-name: Update thuocre.vn prices, Da Nang stock & MISA lots
+name: Test and publish thuocre.vn static site
 
 on:
-  schedule:
-    - cron: '22 4 * * *' # 11:22 Vietnam (5 mins after antinpharma.vn)
-    - cron: '52 4 * * *' # 11:52 retry
-    - cron: '22 5 * * *' # 12:22 retry
-    - cron: '52 8 * * *' # 15:52 backup
   workflow_dispatch:
   push:
     branches: [main]
 
 concurrency:
-  group: thuocre-production
+  group: thuocre-ci-pages
   cancel-in-progress: false
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  preflight:
-    if: github.ref == 'refs/heads/main'
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
-    outputs:
-      due: ${{ steps.window.outputs.due }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: main
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '24'
-      - id: window
-        env:
-          SYNC_SCHEDULE: ${{ github.event.schedule }}
-        run: node scripts/check-sync-window.mjs
-
-  sync:
-    needs: preflight
-    if: needs.preflight.outputs.due == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      publish: ${{ steps.catalogue.outputs.publish }}
-      report: ${{ steps.source.outputs.report }}
-      catalogue_sha: ${{ steps.source.outputs.catalogue_sha }}
-      checked_at: ${{ steps.source.outputs.checked_at }}
-    permissions:
-      contents: write
-      id-token: write
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: main
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
-      - name: Test catalogue, CopyofLan prices, Da Nang FEFO lots & worker
+      - name: Run full test suite (CopyofLan Col I, Da Nang FEFO lots, assets, worker)
         run: npm test
-      - name: Authenticate to Google (read-only Sheets access)
-        id: google
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+      - name: Build static site
+        run: node scripts/build-site.mjs
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          workload_identity_provider: projects/793819880924/locations/global/workloadIdentityPools/antin-github/providers/github
-          service_account: antin-price-reader@learned-surge-310713.iam.gserviceaccount.com
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
-          create_credentials_file: false
-      - name: Sync CopyofLan Col I prices, Da Nang stock & MISA FEFO lots
-        id: source
-        env:
-          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
-          PRICE_SYNC_KEY: ${{ secrets.PRICE_SYNC_KEY }}
-        run: node scripts/sync-prices.mjs
-      - name: Commit changed catalogue and cache version
-        id: catalogue
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          git diff --check
-          publish=false
-          if [ -n "$(git status --porcelain -- catalogue.js index.html images/sheet data/catalogue-status.json)" ]; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- catalogue.js index.html images/sheet data/catalogue-status.json
-            git commit -m "Sync thuocre.vn CopyofLan prices and Da Nang stock"
-            git push origin HEAD:main
-            publish=true
-          fi
-          if [ "$EVENT_NAME" != "schedule" ]; then publish=true; fi
-          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          path: _site
 
-  deploy:
-    needs: sync
-    if: needs.sync.outputs.publish == 'true'
+  deploy-pages:
+    needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: main
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '24'
-      - name: Deploy thuocre.vn to Cloudflare Workers (Static Assets)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          WRANGLER_SEND_METRICS: 'false'
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::warning::CLOUDFLARE_API_TOKEN is not configured; skipped Cloudflare Workers deploy."
-            exit 0
-          fi
-          node scripts/build-site.mjs --cloudflare
-          npx --yes wrangler@4.176.0 deploy -c workers/wrangler-website.jsonc
+      - name: Deploy static backup to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
