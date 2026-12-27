@@ -1,0 +1,20 @@
+{
+  "SITE": "thuocre",
+  "PRICE_SOURCE_SHEET_URL": "https://docs.google.com/spreadsheets/d/1ffgD7F5zld61nhJ8nEcCtaFXlCAypkh9elnXFHE6MAs/edit",
+  "PRICE_SHEET_NAME": "Check",
+  "PRICE_COLUMN_HEADER": "giá hiển thị",
+  "PRICE_REGION": "MIENNAM",
+  "PRICE_MULTIPLIER": 1000,
+  "PRICE_FALLBACKS_VND": {},
+  "BD_STOCK_SHEET_URL": "https://docs.google.com/spreadsheets/d/1TEOQde1O0JoikDJJnIbe6sdpGl3GL76kJf1hQ_MapCU/edit",
+  "BD_STOCK_SHEET_NAME": "check",
+  "MANUAL_SHEET_NAME": "TuThem_GhiDe",
+  "AVAILABILITY_CHECK_SHEET_URL": "https://docs.google.com/spreadsheets/d/1CpMm628mW660UZ3FY-fYL9iOaiB-KsddxJZ16XTQPMA/edit",
+  "AVAILABILITY_CHECK_SHEET_NAME": "Check",
+  "DETAIL_SOURCE_SHEET_URL": "https://docs.google.com/spreadsheets/d/1AlreWSLbHiXHGP9BqdMH1WC_wVyEbV3pRREXVuD3r9k/edit",
+  "DETAIL_SHEET_NAME": "Sheet1",
+  "MISA_STOCK_SHEET_URL": "https://docs.google.com/spreadsheets/d/1fxi9eZOEHIfXnhJiXmzj8sBtdUQz-EQMqoOz1P-1_OE/edit",
+  "MISA_STOCK_SHEET_NAME": "TongHop_SKU",
+  "MISA_DETAIL_SHEET_NAME": "GiaTon_API",
+  "MIN_DA_NANG_STOCK": 10
+}
